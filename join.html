@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join the Tech Club</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">
+            <img src="logo.png" alt="Logo" style="height: 40px;"> ASU Tech Club
+        </a>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="resources.html">Resources</a></li>
+            <li><a href="stories.html">Stories</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="join.html">Join Us</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1>Membership Registration</h1>
+        <p>Please fill out this form to join the Tech Club. Your total membership fee will be calculated below.</p>
+
+        <form id="membershipForm" onsubmit="return validateForm(event)">
+            
+            <div class="form-group">
+                <label for="fullName">Full Name:</label>
+                <input type="text" id="fullName" placeholder="Enter your full name">
+                <span class="error" id="nameError">Name cannot be empty.</span>
+            </div>
+
+            <div class="form-group">
+                <label for="studentId">Student ID (Numbers only):</label>
+                <input type="text" id="studentId" placeholder="e.g. 1301236">
+                <span class="error" id="idError">Student ID must be exactly 7 digits.</span>
+            </div>
+
+            <div class="form-group">
+                <label for="membershipType">Membership Type:</label>
+                <select id="membershipType">
+                    <option value="0">-- Select Type --</option>
+                    <option value="10">Basic Member (10 JOD)</option>
+                    <option value="20">Premium Member (20 JOD)</option>
+                    <option value="30">VIP Member (30 JOD)</option>
+                </select>
+                <span class="error" id="typeError">Please select a membership type.</span>
+            </div>
+
+            <div class="form-group">
+                <label>Are you a current ASU Student?</label>
+                <div class="radio-group">
+                    <input type="radio" name="asuStudent" value="yes" id="yes"> <label for="yes">Yes</label>
+                    <input type="radio" name="asuStudent" value="no" id="no"> <label for="no">No</label>
+                </div>
+                <span class="error" id="radioError">Please select an option.</span>
+            </div>
+
+            <div class="form-group">
+                <label>Optional Extras:</label>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="tshirt" value="5"> <label for="tshirt">Official Club T-Shirt (+5 JOD)</label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="workshops" value="15"> <label for="workshops">Premium Workshops Access (+15 JOD)</label>
+                </div>
+            </div>
+
+            <div>
+                <button type="submit">Calculate & Submit</button>
+                <button type="button" onclick="clearForm()" style="background-color: gray;">Clear Form</button>
+            </div>
+
+            <div class="form-group">
+                <label for="reportOutput">Membership Summary Report:</label>
+                <textarea id="reportOutput" readonly placeholder="Your report will appear here after successful submission..."></textarea>
+            </div>
+
+        </form>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 ASU Tech Club. All Rights Reserved.</p>
+        <p>Developed by: <strong>Basil Adel Alali</strong> | Student ID: 202510085 | <a href="mailto:202510085@students.asu.edu.jo">202510085@students.asu.edu.jo</a></p>
+    </footer>
+
+    <script>
+        function validateForm(event) {
+            event.preventDefault(); 
+
+            const name = document.getElementById('fullName').value.trim();
+            const studentId = document.getElementById('studentId').value.trim();
+            const membershipType = document.getElementById('membershipType').value;
+            const asuStudent = document.querySelector('input[name="asuStudent"]:checked');
+            const tshirt = document.getElementById('tshirt').checked;
+            const workshops = document.getElementById('workshops').checked;
+
+            const nameError = document.getElementById('nameError');
+            const idError = document.getElementById('idError');
+            const typeError = document.getElementById('typeError');
+            const radioError = document.getElementById('radioError');
+
+            nameError.style.display = 'none';
+            idError.style.display = 'none';
+            typeError.style.display = 'none';
+            radioError.style.display = 'none';
+
+            let isValid = true;
+
+            if (name === "") { nameError.style.display = 'block'; isValid = false; }
+            if (!/^\d{7}$/.test(studentId)) { idError.style.display = 'block'; isValid = false; }
+            if (membershipType === "0") { typeError.style.display = 'block'; isValid = false; }
+            if (!asuStudent) { radioError.style.display = 'block'; isValid = false; }
+
+            if (isValid) {
+                let totalCost = parseInt(membershipType);
+                let extras = [];
+
+                if (tshirt) { totalCost += 5; extras.push("T-Shirt"); }
+                if (workshops) { totalCost += 15; extras.push("Premium Workshops"); }
+
+                let extrasText = extras.length > 0 ? extras.join(", ") : "None";
+
+                let report = "--- MEMBERSHIP REPORT ---\n";
+                report += "Name: " + name + "\n";
+                report += "Student ID: " + studentId + "\n";
+                report += "ASU Student: " + asuStudent.value.toUpperCase() + "\n";
+                report += "Membership Base Fee: " + membershipType + " JOD\n";
+                report += "Extras Selected: " + extrasText + "\n";
+                report += "-------------------------\n";
+                report += "TOTAL FEE: " + totalCost + " JOD\n";
+                report += "Status: Registration Successful!\n\n";
+                report += "For inquiries, contact the admin:\n";
+                report += "Basil Adel Alali (202510085)\n";
+                report += "202510085@students.asu.edu.jo";
+
+                document.getElementById('reportOutput').value = report;
+                alert("Registration successful! Please check the summary report.");
+            }
+        }
+
+        function clearForm() {
+            document.getElementById('membershipForm').reset();
+            document.getElementById('reportOutput').value = "";
+            document.querySelectorAll('.error').forEach(el => el.style.display = 'none');
+        }
+    </script>
+</body>
+</html>
