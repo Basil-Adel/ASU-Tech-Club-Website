@@ -25,18 +25,32 @@
         <h1>Membership Registration</h1>
         <p>Please fill out this form to join the Tech Club. Your total membership fee will be calculated automatically below.</p>
 
-        <!-- The oninput attribute updates the output tag instantly without needing a JavaScript block -->
-        <form oninput="total.value = 'Total Fee: ' + (parseInt(type.value) + parseInt(tshirt.value) + parseInt(workshop.value)) + ' JOD'; report.value = 'Name: ' + fname.value + '\nStudent ID: ' + studentid.value + '\nMembership: ' + type.options[type.selectedIndex].text + '\nExtras: ' + (tshirt.checked ? 'T-Shirt ' : '') + (workshop.checked ? 'Workshops ' : '') + '\n-------------------------\nTotal Fee: ' + total.value + '\n\nContact Admin: Basil Adel Alali\nEmail: 202510085@students.asu.edu.jo';">
+        <!-- The oninput attribute now uses ternary operators (condition ? true : false) to do accurate math -->
+        <form oninput="
+            var baseFee = parseInt(type.value);
+            var tshirtFee = (tshirt.checked) ? 5 : 0;
+            var workshopFee = (workshop.checked) ? 15 : 0;
+            var total = baseFee + tshirtFee + workshopFee;
+            
+            totalOutput.value = 'Total Fee: ' + total + ' JOD';
+            
+            reportOutput.value = 'Name: ' + fname.value + 
+                                  '\nStudent ID: ' + studentid.value + 
+                                  '\nMembership: ' + type.options[type.selectedIndex].text + 
+                                  '\nExtras: ' + ((tshirt.checked || workshop.checked) ? ((tshirt.checked ? 'T-Shirt ' : '') + (workshop.checked ? 'Workshops ' : '')) : 'None') + 
+                                  '\n-------------------------\n' +
+                                  'Total Fee: ' + total + ' JOD\n\n' +
+                                  'Contact Admin: Basil Adel Alali\n' +
+                                  'Email: 202510085@students.asu.edu.jo';
+        ">
             
             <div class="form-group">
                 <label for="fname">Full Name:</label>
-                <!-- HTML5 required attribute -->
                 <input type="text" id="fname" name="fname" placeholder="Enter your full name" required>
             </div>
 
             <div class="form-group">
                 <label for="studentid">Student ID (7 Digits):</label>
-                <!-- HTML5 pattern attribute ensures exact 7 numbers -->
                 <input type="text" id="studentid" name="studentid" placeholder="e.g. 202510085" pattern="[0-9]{7}" title="Please enter exactly 7 digits." required>
             </div>
 
@@ -52,11 +66,10 @@
             <div class="form-group">
                 <label>Optional Extras:</label>
                 <div class="checkbox-group">
-                    <!-- Checkboxes store their value when checked -->
-                    <input type="checkbox" id="tshirt" name="tshirt" value="5"> <label for="tshirt">Official Club T-Shirt (+5 JOD)</label>
+                    <input type="checkbox" id="tshirt" name="tshirt"> <label for="tshirt">Official Club T-Shirt (+5 JOD)</label>
                 </div>
                 <div class="checkbox-group">
-                    <input type="checkbox" id="workshop" name="workshop" value="15"> <label for="workshop">Premium Workshops Access (+15 JOD)</label>
+                    <input type="checkbox" id="workshop" name="workshop"> <label for="workshop">Premium Workshops Access (+15 JOD)</label>
                 </div>
             </div>
 
@@ -65,11 +78,11 @@
                 <button type="reset">Clear Form</button>
             </div>
 
-            <!-- HTML5 output tag to show the report dynamically -->
+            <!-- HTML5 output tags to show the report dynamically -->
             <div class="report-box">
                 <strong>Membership Summary Report:</strong>
-                <output name="total" for="type tshirt workshop">Total Fee: 10 JOD</output>
-                <output name="report" for="fname studentid type tshirt workshop"></output>
+                <output name="totalOutput" id="totalOutput" for="type tshirt workshop">Total Fee: 10 JOD</output>
+                <output name="reportOutput" id="reportOutput" for="fname studentid type tshirt workshop"></output>
             </div>
 
         </form>
